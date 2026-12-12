@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    cpus: 1.5
+    mem_limit: 1536m
+    environment:
+      VEZILKA_KEY: ${LITELLM_API_KEY}
+      MEDBRIDGE_DB: /app/data/scholar.db
+    volumes:
+      - ./.stack-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
