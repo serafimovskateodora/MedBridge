@@ -1,0 +1,152 @@
+{
+  "n": 275,
+  "people": 100,
+  "mae": 3.99,
+  "cases": [
+    {
+      "type": "AMBULATORY OBSERVATION",
+      "source": "PACU",
+      "days": 4.7
+    },
+    {
+      "type": "AMBULATORY OBSERVATION",
+      "source": "PROCEDURE SITE",
+      "days": 4.7
+    },
+    {
+      "type": "DIRECT EMER.",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "DIRECT EMER.",
+      "source": "CLINIC REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "DIRECT OBSERVATION",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "DIRECT OBSERVATION",
+      "source": "CLINIC REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "ELECTIVE",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "EU OBSERVATION",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 0.7
+    },
+    {
+      "type": "EU OBSERVATION",
+      "source": "EMERGENCY ROOM",
+      "days": 0.6
+    },
+    {
+      "type": "EU OBSERVATION",
+      "source": "TRANSFER FROM HOSPITAL",
+      "days": 0.7
+    },
+    {
+      "type": "EU OBSERVATION",
+      "source": "WALK-IN/SELF REFERRAL",
+      "days": 0.7
+    },
+    {
+      "type": "EU OBSERVATION",
+      "source": "CLINIC REFERRAL",
+      "days": 0.7
+    },
+    {
+      "type": "EW EMER.",
+      "source": "EMERGENCY ROOM",
+      "days": 5.6
+    },
+    {
+      "type": "EW EMER.",
+      "source": "PACU",
+      "days": 5.6
+    },
+    {
+      "type": "EW EMER.",
+      "source": "TRANSFER FROM HOSPITAL",
+      "days": 5.6
+    },
+    {
+      "type": "EW EMER.",
+      "source": "PROCEDURE SITE",
+      "days": 5.6
+    },
+    {
+      "type": "EW EMER.",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 5.6
+    },
+    {
+      "type": "EW EMER.",
+      "source": "WALK-IN/SELF REFERRAL",
+      "days": 5.6
+    },
+    {
+      "type": "EW EMER.",
+      "source": "INFORMATION NOT AVAILABLE",
+      "days": 5.6
+    },
+    {
+      "type": "OBSERVATION ADMIT",
+      "source": "TRANSFER FROM HOSPITAL",
+      "days": 4.7
+    },
+    {
+      "type": "OBSERVATION ADMIT",
+      "source": "EMERGENCY ROOM",
+      "days": 4.7
+    },
+    {
+      "type": "OBSERVATION ADMIT",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "OBSERVATION ADMIT",
+      "source": "TRANSFER FROM SKILLED NURSING FACILITY",
+      "days": 4.7
+    },
+    {
+      "type": "OBSERVATION ADMIT",
+      "source": "WALK-IN/SELF REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "OBSERVATION ADMIT",
+      "source": "CLINIC REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "SURGICAL SAME DAY ADMISSION",
+      "source": "PHYSICIAN REFERRAL",
+      "days": 4.7
+    },
+    {
+      "type": "URGENT",
+      "source": "TRANSFER FROM HOSPITAL",
+      "days": 7.9
+    },
+    {
+      "type": "URGENT",
+      "source": "TRANSFER FROM SKILLED NURSING FACILITY",
+      "days": 7.9
+    },
+    {
+      "type": "URGENT",
+      "source": "INTERNAL TRANSFER TO OR FROM PSYCH",
+      "days": 7.9
+    }
+  ]
+}

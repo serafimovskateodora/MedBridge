@@ -1,0 +1,1 @@
+import {buildHero} from "../hero.js"; export default buildHero;
