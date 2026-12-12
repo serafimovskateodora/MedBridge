@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedBridge МК: лекар таму каде што е најпотребен</title>
+  <meta name="description" content="MedBridge МК: Стипендии од дијаспората и гласовна препорака на македонски.">
+  <meta name="theme-color" content="#F5EFC6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234D0E12'/%3E%3Cpath d='M4 22 Q16 4 28 22' stroke='%23F5EFC6' stroke-width='3' fill='none'/%3E%3Crect x='14' y='14' width='4' height='12' fill='%23F5EFC6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&subset=cyrillic,latin&display=swap" rel="stylesheet">
+  <style>/* MedBridge MK: dizajn-sistem. Paleta: transparent pastel yellow, sceptre red, cerulean, potting soil, java brown */
+:root {
+  --paper: #F5EFC6;
+  --paper-2: #EBE3AE;
+  --paper-3: #FBF8E2;
+  --red: #4D0E12;
+  --red-2: #7A2A28;
+  --clay: #A5584A;
+  --blue: #A5BCD6;
+  --blue-2: #6F8FB5;
+  --blue-3: #D5E0EC;
+  --soil: #4A2E27;
+  --ink: #231815;
+  --muted: #6B5A4E;
+  --rule: rgba(35, 24, 21, .85);
+  --hair: rgba(35, 24, 21, .22);
+  --serif: "Source Serif 4", "Source Serif Pro", "PT Serif", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, "Courier New", monospace;
+  --max: 1240px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+button { font: inherit; color: inherit; cursor: pointer; }
+::selection { background: var(--red); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 .5em; color: var(--ink); }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); letter-spacing: -.03em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+h3 { font-size: 1.45rem; }
+h4 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+.lead { font-size: 1.2rem; line-height: 1.5; color: var(--soil); max-width: 62ch; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.small { font-size: .86rem; }
+.eyebrow { font: 500 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red-2); display: flex; gap: .8rem; align-items: center; margin-bottom: 1.1rem; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--red-2); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+.section { padding: 96px 0; border-top: 1px solid var(--rule); position: relative; }
+.section.dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.section.dark h2, .section.dark h3, .section.dark h4 { color: var(--paper); }
+.section.dark .eyebrow { color: var(--blue); } .section.dark .eyebrow::before { background: var(--blue); }
+.section.dark .muted, .section.dark .lead { color: #CFC5A8; }
+.section.blue { background: var(--blue); }
+.section.soil { background: var(--soil); color: var(--paper); border-color: var(--soil); }
+.section.soil h2, .section.soil h3 { color: var(--paper); }
+.section.soil .lead, .section.soil .muted { color: #E4D9B5; }
+.section.soil .eyebrow { color: var(--blue); } .section.soil .eyebrow::before { background: var(--blue); }
+.grid { display: grid; gap: 28px; }
+.g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.g-7-5 { grid-template-columns: 7fr 5fr; } .g-5-7 { grid-template-columns: 5fr 7fr; }
+.stack > * + * { margin-top: 1rem; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+@media (max-width: 960px) { .g2, .g3, .g4, .g-7-5, .g-5-7 { grid-template-columns: 1fr; } .section { padding: 64px 0; } }
+@media (min-width: 961px) and (max-width: 1180px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.nav-in { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 1.35rem var(--serif); letter-spacing: -.02em; }
+.brand small { font: 500 .68rem var(--mono); letter-spacing: .1em; color: var(--red-2); border: 1px solid var(--red-2); padding: 2px 5px; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--ink); font-size: .9rem; padding: 8px 10px; border-bottom: 2px solid transparent; }
+.nav-links a:hover { border-color: var(--hair); color: var(--ink); }
+.nav-links a.on { border-color: var(--red); font-weight: 600; }
+.nav-user { display: flex; align-items: center; gap: 10px; font-size: .85rem; }
+.burger { display: none; background: none; border: 1px solid var(--rule); width: 42px; height: 38px; }
+@media (max-width: 1080px) {
+  .burger { display: block; margin-left: auto; }
+  .nav-links { position: absolute; top: 64px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--rule); flex-direction: column; align-items: stretch; padding: 8px 28px 18px; display: none; margin: 0; }
+  .nav-links.open { display: flex; }
+}
+
+/* ---------- controls ---------- */
+.btn { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 11px 20px; font: 600 .92rem var(--sans); text-decoration: none; border-radius: 2px; transition: background .15s, color .15s, transform .15s; }
+.btn:hover { background: var(--red); border-color: var(--red); color: var(--paper); }
+.btn:active { transform: translateY(1px); }
+.btn.red { background: var(--red); border-color: var(--red); } .btn.red:hover { background: var(--ink); border-color: var(--ink); }
+.btn.line { background: transparent; color: var(--ink); } .btn.line:hover { background: var(--ink); color: var(--paper); }
+.btn.sm { padding: 7px 12px; font-size: .82rem; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.section.dark .btn.line, .section.soil .btn.line { color: var(--paper); border-color: var(--paper); } .section.dark .btn.line:hover { background: var(--paper); color: var(--ink); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .lab { font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soil); }
+input[type=text], input[type=email], input[type=password], input[type=number], select, textarea {
+  font: 400 1rem var(--sans); color: var(--ink); background: var(--paper-3); border: 1px solid var(--rule); border-radius: 2px; padding: 10px 12px; width: 100%;
+}
+textarea { min-height: 110px; resize: vertical; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+input[type=range]::-moz-range-track { height: 2px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--red); border: 2px solid var(--paper-3); outline: 1px solid var(--red); margin-top: -7px; border-radius: 0; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--red); border: 2px solid var(--paper-3); border-radius: 0; }
+.slider { display: grid; gap: 4px; }
+.slider .top { display: flex; justify-content: space-between; align-items: baseline; }
+.slider output { font: 600 .95rem var(--mono); color: var(--red); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; }
+.check input { margin-top: 4px; accent-color: var(--red); width: 16px; height: 16px; flex: none; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; }
+.seg button { background: transparent; border: 0; padding: 8px 14px; font-size: .86rem; border-right: 1px solid var(--rule); }
+.seg button:last-child { border-right: 0; } .seg button.on { background: var(--ink); color: var(--paper); }
+
+/* ---------- panels, tables ---------- */
+.panel { background: var(--paper-3); border: 1px solid var(--rule); padding: 24px; position: relative; }
+.panel.flat { background: transparent; }
+.panel.blue { background: var(--blue-3); }
+.panel.red { background: var(--red); color: var(--paper); border-color: var(--red); } .panel.red h3, .panel.red h4 { color: var(--paper); }
+.panel > h3:first-child, .panel > h4:first-child { margin-bottom: .6em; }
+.cap { font: 500 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: block; }
+.badge { display: inline-block; font: 600 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
+.badge.red { background: var(--red); color: var(--paper); border-color: var(--red); }
+.badge.clay { background: var(--clay); color: var(--paper-3); border-color: var(--clay); }
+.badge.blue { background: var(--blue); color: var(--ink); border-color: var(--blue-2); }
+.badge.ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.badge.line { color: var(--soil); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--soil); border-bottom: 1px solid var(--rule); padding: 10px 12px; background: var(--paper-2); }
+td { padding: 11px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.tbl { border: 1px solid var(--rule); background: var(--paper-3); overflow-x: auto; }
+.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+
+/* problem -> resenie -> korist */
+.pst { border: 1px solid var(--rule); background: var(--paper-3); }
+.pst .h, .pst .r { display: grid; grid-template-columns: 52px 1fr 1fr 1fr; }
+.pst .h { background: var(--ink); color: var(--paper); font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.pst .h > div { padding: 12px 16px; }
+.pst .r { border-top: 1px solid var(--hair); }
+.pst .r > div { padding: 18px 16px; }
+.pst .n { font: 600 1.4rem var(--serif); color: var(--red-2); }
+.pst .p { color: var(--soil); }
+.pst .s { font-weight: 600; }
+.pst .s em { display: block; font: 400 .85rem var(--sans); font-style: normal; color: var(--muted); margin-top: 4px; }
+@media (max-width: 860px) {
+  .pst .h { display: none; }
+  .pst .r { grid-template-columns: 40px 1fr; } .pst .r > div:nth-child(n+3) { grid-column: 2; padding-top: 0; }
+  .pst .p::before { content: "Проблем: "; font: 500 .7rem var(--mono); text-transform: uppercase; color: var(--red-2); display: block; }
+  .pst .s::before { content: "Решение: "; font: 500 .7rem var(--mono); text-transform: uppercase; color: var(--red-2); display: block; }
+  .pst .b::before { content: "Корист: "; font: 500 .7rem var(--mono); text-transform: uppercase; color: var(--red-2); display: block; }
+}
+
+/* tabs */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); overflow-x: auto; margin-bottom: 28px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 18px; font: 500 .95rem var(--sans); white-space: nowrap; color: var(--soil); margin-bottom: -1px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button.on { border-color: var(--red); color: var(--ink); font-weight: 700; }
+.tabs .idx { font: 500 .7rem var(--mono); color: var(--red-2); margin-right: 8px; }
+
+/* stat */
+.stat { border-top: 2px solid var(--ink); padding-top: 12px; }
+.stat b { display: block; font: 600 2.6rem/1 var(--serif); letter-spacing: -.02em; }
+.stat span { font-size: .86rem; color: var(--soil); }
+
+/* ---------- hero (exploded view) ---------- */
+.hero-track { position: relative; height: 360vh; }
+.hero-stage { position: sticky; top: 64px; height: calc(100vh - 64px); min-height: 640px; overflow: hidden; display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 12px; padding: 0 28px; max-width: 1400px; margin: 0 auto; }
+.hero-copy { position: relative; z-index: 3; }
+.hero-copy h1 { margin-bottom: .35em; font-size: clamp(2.4rem, 4.6vw, 4.7rem); }
+.hero-copy h1 em { font-style: italic; color: var(--red); font-weight: 500; }
+.hero-meta { display: flex; gap: 22px; margin-top: 28px; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soil); }
+.hero-meta span { display: flex; flex-direction: column; gap: 2px; } .hero-meta b { font: 600 1.4rem var(--serif); letter-spacing: -.01em; text-transform: none; color: var(--ink); }
+.hero-view { position: relative; height: 100%; perspective: 1700px; perspective-origin: 50% 40%; }
+.stack3d { position: absolute; left: 41%; top: 50%; width: 400px; height: 250px; margin: -125px 0 0 -200px; transform-style: preserve-3d; transform: rotateX(62deg) rotateZ(-38deg) scale(var(--sc, 1)); will-change: transform; }
+.slab { position: absolute; inset: 0; border: 1.5px solid var(--ink); background: var(--paper-3); will-change: transform; backface-visibility: visible; }
+.slab::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9px; background: var(--soil); transform-origin: top; transform: rotateX(-90deg); border: 1px solid var(--ink); }
+.slab svg { width: 100%; height: 100%; }
+.slab .tag { position: absolute; left: 10px; top: 8px; font: 500 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.hero-labels { position: absolute; inset: 0; pointer-events: none; }
+.hlabel { position: absolute; left: 68%; display: flex; align-items: center; gap: 12px; transform: translateY(-50%); opacity: var(--o, 1); transition: opacity .2s; }
+.hlabel i { display: block; height: 1px; background: var(--ink); width: var(--w, 90px); transform-origin: left; }
+.hlabel div { font: 600 1rem var(--serif); line-height: 1.15; white-space: nowrap; }
+.hlabel div small { display: block; font: 400 .72rem var(--mono); color: var(--soil); letter-spacing: .04em; text-transform: uppercase; margin-top: 3px; }
+.hero-cap { position: absolute; left: 28px; bottom: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-end; z-index: 4; }
+.hero-phase { font: 500 .74rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soil); }
+.hero-phase b { color: var(--red); }
+.hero-bar { width: 220px; height: 2px; background: var(--hair); margin-top: 8px; position: relative; } .hero-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); }
+.scrollhint { font: 500 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soil); display: flex; gap: 8px; align-items: center; }
+.scrollhint::after { content: ""; width: 1px; height: 26px; background: var(--ink); animation: drip 1.6s infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 960px) {
+  .hero-track { height: 300vh; }
+  .hero-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 24px; }
+  .hero-copy .lead { font-size: 1rem; } .hero-meta { display: none; }
+  .hero-view { min-height: 300px; } .stack3d { left: 50%; --sc: .46; top: 62%; } .hlabel { display: none; }
+  .hero-cap { bottom: 12px; } .hero-copy .row .btn { padding: 9px 14px; font-size: .84rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scrollhint::after { animation: none; } }
+
+/* flywheel / flow diagrams */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--rule); background: var(--paper-3); }
+.flow > div { padding: 22px 18px; border-right: 1px solid var(--hair); position: relative; }
+.flow > div:last-child { border-right: 0; }
+.flow > div::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); background: var(--paper); border: 1px solid var(--rule); width: 18px; height: 18px; font-size: 11px; display: grid; place-items: center; z-index: 2; }
+.flow > div:last-child::after { content: "↺"; }
+.flow b { display: block; font: 600 1.05rem var(--serif); margin: 6px 0; } .flow p { font-size: .88rem; color: var(--soil); margin: 0; }
+.flow .k { font: 500 .68rem var(--mono); color: var(--red-2); letter-spacing: .1em; }
+@media (max-width: 960px) { .flow { grid-template-columns: 1fr; } .flow > div { border-right: 0; border-bottom: 1px solid var(--hair); } .flow > div::after { display: none; } }
+
+.role-card { border: 1px solid var(--rule); background: var(--paper-3); padding: 28px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); transition: background .2s, transform .2s; min-height: 280px; }
+.role-card:hover { background: var(--blue); color: var(--ink); transform: translateY(-3px); }
+.role-card .no { font: 500 .72rem var(--mono); color: var(--red-2); letter-spacing: .1em; }
+.role-card h3 { margin: 0; font-size: 1.7rem; }
+.role-card p { color: var(--soil); margin: 0; flex: 1; }
+.role-card .go { font-weight: 600; display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 12px; }
+
+/* urgency */
+.urg { border: 1px solid var(--ink); padding: 18px 20px; display: flex; gap: 18px; align-items: center; }
+.urg b { font: 600 1.5rem var(--serif); }
+.urg.itno { background: var(--red); color: var(--paper); } .urg.brzo { background: var(--clay); color: var(--paper-3); }
+.urg.planirano { background: var(--blue); } .urg.samopomosh { background: var(--blue-3); }
+.pbar { height: 8px; background: var(--paper-2); border: 1px solid var(--hair); position: relative; } .pbar i { position: absolute; inset: 0 auto 0 0; background: var(--red); }
+.pbar.blue i { background: var(--blue-2); }
+
+/* campaign */
+.camp { border: 1px solid var(--rule); background: var(--paper-3); padding: 20px; cursor: pointer; transition: background .15s; display: grid; gap: 10px; }
+.camp:hover, .camp.on { background: var(--blue-3); } .camp.on { outline: 2px solid var(--red); outline-offset: -2px; }
+.camp h4 { margin: 0; }
+
+/* ledger */
+.chain { font: 400 .78rem/1.5 var(--mono); }
+.block { border: 1px solid var(--rule); background: var(--paper-3); padding: 10px 12px; margin-bottom: 10px; position: relative; word-break: break-all; }
+.block::before { content: ""; position: absolute; left: 22px; top: -11px; height: 10px; width: 1px; background: var(--ink); }
+.block:first-child::before { display: none; }
+.block .t { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--red); }
+.block .h { color: var(--muted); }
+.ok { color: var(--blue-2); font-weight: 600; } .bad { color: var(--red); font-weight: 700; }
+
+/* map */
+.map-wrap { position: relative; background: var(--blue-3); border: 1px solid var(--rule); }
+.map-wrap svg { width: 100%; height: auto; }
+.mun { cursor: pointer; transition: r .15s; } .mun:hover { stroke-width: 3; }
+.map-tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); padding: 6px 10px; font: 500 .78rem var(--mono); transform: translate(-50%, -130%); white-space: nowrap; display: none; z-index: 5; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: .82rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 1px solid var(--ink); vertical-align: -1px; }
+
+/* charts */
+.chart text { font: 500 11px var(--mono); fill: var(--soil); }
+.chart .axis { stroke: var(--ink); stroke-width: 1; } .chart .grid { stroke: var(--hair); stroke-width: 1; }
+.chart .lbl { font: 600 12px var(--sans); fill: var(--ink); }
+
+/* modal / toast / cookie */
+.modal-bg { position: fixed; inset: 0; background: rgba(35, 24, 21, .6); z-index: 90; display: grid; place-items: center; padding: 20px; }
+.modal { background: var(--paper); border: 1px solid var(--ink); max-width: 520px; width: 100%; padding: 30px; max-height: 92vh; overflow: auto; }
+.toast { position: fixed; right: 20px; bottom: 20px; z-index: 120; background: var(--ink); color: var(--paper); padding: 12px 18px; border-left: 4px solid var(--blue); max-width: 380px; font-size: .92rem; animation: tin .25s ease-out; }
+.toast.err { border-color: var(--clay); }
+@keyframes tin { from { transform: translateY(14px); opacity: 0; } }
+.cookie { position: fixed; left: 20px; bottom: 20px; z-index: 100; width: min(460px, calc(100vw - 40px)); background: var(--paper-3); border: 1px solid var(--ink); padding: 22px; box-shadow: 8px 8px 0 var(--ink); }
+.cookie h4 { margin: 0 0 6px; } .cookie p { font-size: .88rem; color: var(--soil); }
+.cookie .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.cookie .btns .btn { flex: 1; justify-content: center; padding: 10px 10px; }
+.crow { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 12px 0; border-top: 1px solid var(--hair); font-size: .88rem; }
+.crow small { display: block; color: var(--muted); }
+.switch { position: relative; width: 44px; height: 24px; flex: none; }
+.switch input { opacity: 0; width: 100%; height: 100%; position: absolute; inset: 0; margin: 0; cursor: pointer; z-index: 2; }
+.switch i { position: absolute; inset: 0; border: 1px solid var(--ink); background: var(--paper-2); } .switch i::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: var(--ink); transition: transform .15s; }
+.switch input:checked + i { background: var(--red); } .switch input:checked + i::after { transform: translateX(20px); background: var(--paper); }
+.switch input:disabled { cursor: not-allowed; } .switch input:disabled + i { opacity: .6; }
+
+/* risk matrix */
+.risk-h { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--ink); margin-right: 6px; }
+.lvl-h { background: var(--red); } .lvl-m { background: var(--clay); } .lvl-l { background: var(--blue); }
+
+/* footer */
+.footer { background: var(--ink); color: var(--paper); padding: 64px 0 36px; border-top: 1px solid var(--ink); }
+.footer a { color: var(--blue); } .footer h4 { color: var(--paper); font-size: 1rem; }
+.footer ul { list-style: none; margin: 0; padding: 0; } .footer li { margin: 6px 0; font-size: .92rem; }
+.disclaimer { border: 1px solid var(--blue); color: #E4D9B5; padding: 16px 18px; font-size: .86rem; margin-top: 36px; }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+.callout { border-left: 4px solid var(--red); background: var(--paper-3); padding: 14px 18px; font-size: .92rem; }
+.callout.blue { border-color: var(--blue-2); background: var(--blue-3); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: .92rem; } .kv dt { color: var(--muted); font-size: .8rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; } .kv dd { margin: 0; font-weight: 500; }
+.pill-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--rule); background: transparent; padding: 6px 12px; font-size: .86rem; border-radius: 99px; } .chip:hover { background: var(--ink); color: var(--paper); }
+.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--hair); border-top-color: var(--red); border-radius: 50%; animation: sp .7s linear infinite; vertical-align: -2px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.hide { display: none !important; }
+
+@media (max-width: 1200px) and (min-width: 961px) {
+  .hlabel { left: 72%; } .hlabel i { --w: 36px !important; } .hlabel div { font-size: .88rem; } .hlabel div small { display: none; }
+  .stack3d { left: 36%; }
+}
+.intro.section{padding:55px 0 40px;border:0}
+.intro h1{font-size:clamp(2.45rem,5vw,4.6rem);max-width:21ch}
+.labarea.section{background:var(--paper-2);padding:50px 0}
+.grid>*{min-width:0}
+progress{width:100%;height:16px;accent-color:#4d0e12}
+summary{cursor:pointer;color:#4d0e12;font-weight:600}
+select,input,textarea{min-width:0;max-width:100%}
+.media{padding:16px 0}
+.stack{overflow-wrap:anywhere;scroll-margin-top:90px}
+.panel .grid{gap:16px}
+.hlabel i{width:35px}
+.hlabel div small{white-space:normal;max-width:145px;line-height:1.35}
+.hlabel{left:71%}
+@media(max-width:1150px){.hlabel div small{display:none}}
+@media(max-width:960px){.hero-view .stack3d{top:45%}.hero-cap .scrollhint{display:none}}
+.queue {max-height:680px;overflow:auto}
+.candidate{display:block;width:100%;text-align:left;background:var(--paper-3);color:var(--ink);padding:18px 20px;border:1px solid var(--hair);cursor:pointer;font:inherit}
+.candidate .small{margin-top:6px}
+.candidate:hover{border-color:var(--red)}
+.candidate.selected{background:var(--red);color:var(--paper)}
+.candidate.selected .small{color:inherit}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--hair);gap:14px;padding:16px 0}
+.stat strong{display:block;font:600 1.65rem var(--serif)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.compact>*+*{margin-top:6px}
+.opinion,.decision{border-top:1px solid var(--hair);padding-top:20px}
+.opinion audio{max-width:100%}
+.media .field input{width:100%}
+.field textarea{height:auto}
+@media(max-width:960px){.queue{max-height:280px}.metrics{grid-template-columns:repeat(2,1fr)}.seg{flex-wrap:wrap}.panel{padding:18px}.btn{white-space:normal;max-width:100%}}
+
+.mb-work #tabs{flex-wrap:wrap;max-width:100%;align-self:flex-start}
+.mb-work #tabs .active{background:var(--ink);color:var(--paper)}
+.mb-work article{min-width:0;overflow-wrap:anywhere}
+.mb-work article h1{font-size:clamp(2.75rem,5vw,4.5rem);color:var(--red)}
+.mb-work article h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+.mb-work article small{font:500 .76rem var(--mono);letter-spacing:.09em;color:var(--red)}
+.mb-work article label{display:block;margin:12px 0;font-weight:500}
+.mb-work article button:not(#map button){margin:5px 5px 5px 0}
+.mb-work input[type=file]{display:block;margin:9px 0;max-width:100%}
+.mb-work textarea{min-height:118px;margin:8px 0}
+.mb-work :is(textarea,select,input[type=number]){width:100%;margin-top:5px}
+.mb-work .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.mb-work :is(.note,output){display:block;white-space:pre-line;background:var(--blue-3);padding:16px;margin:14px 0;border-left:3px solid var(--red);overflow-wrap:anywhere}
+.mb-work output:empty{display:none}
+.mb-work #msg{position:sticky;bottom:12px;background:var(--red);color:var(--paper);z-index:4}
+.mb-work #map{position:relative;aspect-ratio:1.75;background:radial-gradient(var(--hair) 1px,transparent 1px) 0 0/15px 15px;background-color:var(--paper);border:1px solid var(--hair);margin:16px 0}
+.mb-work #map button{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--paper-3);padding:0;width:16px;height:16px;border-radius:50%;margin:0}
+.mb-work #map button.on,.mb-work #map button:hover{outline:2px solid var(--ink);z-index:1}
+.mb-work #state{margin-top:10px}
+.mb-work progress{width:100%;accent-color:var(--red)}
+.mb-work details{margin-top:12px}
+.mb-work summary{cursor:pointer;font-weight:600}
+@media(max-width:620px){.mb-work #map button{width:11px;height:11px}.mb-work .cols{gap:6px}.mb-work .seg button{font-size:.78rem;padding:8px}}
+@media(min-width:961px) and (max-width:1150px){.nav-in{gap:8px}.nav-links a{padding:7px 5px;font-size:.8rem}}
+</style>
+</head>
+<body>
+  <a href="#main" class="hide">Прескокни</a>
+  <header class="nav" id="nav"></header>
+  <main id="main"></main>
+  <footer class="footer" id="footer"></footer>
+  <div id="overlay"></div>
+  <script>(()=>{
+// UI helperi: DOM builder, formatiranje, toast, modal, SVG grafikoni
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props && (Array.isArray(props) || props.nodeType || typeof props !== "object")) { kids.unshift(props); props = null; }
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === "html") el.innerHTML = v;
+    else if (v === true) el.setAttribute(k, "");
+    else el.setAttribute(k, v);
+  }
+  append(el, kids);
+  return el;
+}
+function append(el, kids) {
+  for (const k of kids.flat(Infinity)) {
+    if (k == null || k === false) continue;
+    el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+  return el;
+}
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+
+const nf = new Intl.NumberFormat("de-DE");
+const fmt = (n, d = 0) => (n == null || isNaN(n)) ? "n/a" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+const eur = (n) => fmt(n) + " EUR";
+const pct = (x, d = 0) => fmt(x * 100, d) + "%";
+const dateMk = (iso) => { try { return new Date(iso).toLocaleDateString("mk-MK", { day: "numeric", month: "short", year: "numeric" }); } catch { return iso; } };
+
+function toast(msg, err = false) {
+  const t = h("div", { class: "toast" + (err ? " err" : ""), role: "status" }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+function modal(content, { onClose } = {}) {
+  const bg = h("div", { class: "modal-bg", role: "dialog", "aria-modal": "true" });
+  const box = h("div", { class: "modal" }, content);
+  bg.append(box);
+  const close = () => { bg.remove(); document.removeEventListener("keydown", esc); onClose && onClose(); };
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  bg.addEventListener("mousedown", (e) => { if (e.target === bg) close(); });
+  document.addEventListener("keydown", esc);
+  document.body.append(bg);
+  return { close, box };
+}
+
+function sliderField({ label, min, max, step = 1, value, fmtv = (v) => v, onInput }) {
+  const out = h("output", null, fmtv(value));
+  const inp = h("input", { type: "range", min, max, step, value, "aria-label": label });
+  inp.addEventListener("input", () => { out.textContent = fmtv(+inp.value); onInput && onInput(+inp.value); });
+  const wrap = h("div", { class: "slider" }, h("div", { class: "top" }, h("span", { class: "lab" }, label), out), inp);
+  wrap.get = () => +inp.value;
+  wrap.set = (v) => { inp.value = v; out.textContent = fmtv(+v); };
+  return wrap;
+}
+
+function badge(text, cls = "line") { return h("span", { class: "badge " + cls }, text); }
+const tierBadge = (t) => t ? badge(t.label, t.key === "red" ? "red" : t.key === "orange" ? "clay" : "blue") : badge("Национален", "line");
+const TIER_COLOR = { red: "#4D0E12", orange: "#A5584A", green: "#A5BCD6" };
+const URG_LABEL = { itno: "Итно", brzo: "Брзо", planirano: "Закажано", samopomosh: "Самопомош" };
+
+function emptyNote(text) { return h("p", { class: "muted small" }, text); }
+function loading(text = "Се вчитува…") { return h("p", { class: "muted" }, h("span", { class: "spin" }), " ", text); }
+
+function problemTable(rows, cols = ["Проблем", "Како го решаваме", "Зошто ти користи"]) {
+  return h("div", { class: "pst reveal" },
+    h("div", { class: "h" }, h("div", null, "№"), ...cols.map(c => h("div", null, c))),
+    ...rows.map((r, i) => h("div", { class: "r" },
+      h("div", { class: "n" }, String(i + 1).padStart(2, "0")),
+      h("div", { class: "p" }, r[0]),
+      h("div", { class: "s" }, r[1], r[2] ? h("em", null, r[2]) : null),
+      h("div", { class: "b" }, r[3]))));
+}
+
+// ---------------------------------------------------------------- SVG
+const NS = "http://www.w3.org/2000/svg";
+function s(tag, attrs, ...kids) {
+  const el = document.createElementNS(NS, tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) if (v != null) el.setAttribute(k, v);
+  for (const k of kids.flat()) if (k != null) el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return el;
+}
+
+function scale(d0, d1, r0, r1) { return (v) => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0); }
+const niceTicks = (lo, hi, n = 5) => { const st = (hi - lo) / n; return Array.from({ length: n + 1 }, (_, i) => lo + st * i); };
+
+/** lineChart: series=[{name,color,points:[[x,y]],dash,width}], bands=[{points:[[x,y0,y1]],color,opacity}] */
+function lineChart({ series = [], bands = [], w = 640, hgt = 320, xlabel = "", ylabel = "", xmin, xmax, ymin, ymax, yfmt = (v) => v, xfmt = (v) => v, xticks, legend = true, annotations = [] }) {
+  const m = { l: 56, r: 18, t: 16, b: 46 };
+  const allX = [...series.flatMap(a => a.points.map(p => p[0])), ...bands.flatMap(b => b.points.map(p => p[0]))];
+  const allY = [...series.flatMap(a => a.points.map(p => p[1])), ...bands.flatMap(b => b.points.flatMap(p => [p[1], p[2]]))];
+  const x0 = xmin ?? Math.min(...allX), x1 = xmax ?? Math.max(...allX);
+  const y0 = ymin ?? Math.min(0, ...allY), y1 = ymax ?? Math.max(...allY) * 1.05;
+  const X = scale(x0, x1, m.l, w - m.r), Y = scale(y0, y1, hgt - m.b, m.t);
+  const svg = s("svg", { viewBox: `0 0 ${w} ${hgt}`, class: "chart", role: "img", "aria-label": ylabel + " / " + xlabel });
+  niceTicks(y0, y1, 5).forEach(t => {
+    svg.append(s("line", { x1: m.l, x2: w - m.r, y1: Y(t), y2: Y(t), class: "grid" }), s("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, yfmt(t)));
+  });
+  (xticks || niceTicks(x0, x1, Math.min(8, Math.round(x1 - x0)))).forEach(t => svg.append(s("text", { x: X(t), y: hgt - m.b + 18, "text-anchor": "middle" }, xfmt(t))));
+  svg.append(s("line", { x1: m.l, x2: w - m.r, y1: hgt - m.b, y2: hgt - m.b, class: "axis" }), s("line", { x1: m.l, x2: m.l, y1: m.t, y2: hgt - m.b, class: "axis" }));
+  svg.append(s("text", { x: (m.l + w - m.r) / 2, y: hgt - 6, "text-anchor": "middle" }, xlabel));
+  const yl = s("text", { x: 14, y: (m.t + hgt - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(m.t + hgt - m.b) / 2})` }, ylabel); svg.append(yl);
+  bands.forEach(b => {
+    const top = b.points.map(p => `${X(p[0])},${Y(p[2])}`), bot = b.points.slice().reverse().map(p => `${X(p[0])},${Y(p[1])}`);
+    svg.append(s("polygon", { points: [...top, ...bot].join(" "), fill: b.color, opacity: b.opacity ?? .25 }));
+  });
+  series.forEach(a => {
+    const pts = a.points.map(p => `${X(p[0])},${Y(p[1])}`).join(" ");
+    svg.append(s("polyline", { points: pts, fill: "none", stroke: a.color, "stroke-width": a.width || 2.5, "stroke-dasharray": a.dash || null, "stroke-linejoin": "round" }));
+    if (a.dots) a.points.forEach(p => svg.append(s("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3.5, fill: a.color })));
+  });
+  annotations.forEach(a => {
+    svg.append(s("line", { x1: X(a.x), x2: X(a.x), y1: m.t, y2: hgt - m.b, stroke: a.color || "#231815", "stroke-dasharray": "4 4" }), s("text", { x: X(a.x) + 6, y: m.t + 12, class: "lbl" }, a.text));
+  });
+  const wrap = h("div", null, svg);
+  if (legend && series.length > 1) wrap.append(h("div", { class: "legend", style: { marginTop: "8px" } }, series.map(a => h("span", null, h("i", { style: { background: a.color } }), a.name))));
+  return wrap;
+}
+
+function barChart({ items, w = 560, hgt = 260, color = "#4D0E12", yfmt = (v) => v, horizontal = false, max }) {
+  const svg = s("svg", { viewBox: `0 0 ${w} ${hgt}`, class: "chart", role: "img" });
+  const m = { l: horizontal ? 215 : 40, r: 14, t: 12, b: horizontal ? 24 : 40 };
+  const mx = max ?? Math.max(...items.map(i => i.value), 1);
+  if (horizontal) {
+    const bh = (hgt - m.t - m.b) / items.length;
+    items.forEach((it, i) => {
+      const y = m.t + i * bh, bw = (w - m.l - m.r) * it.value / mx;
+      svg.append(s("text", { x: m.l - 8, y: y + bh / 2 + 4, "text-anchor": "end", class: "lbl" }, it.label),
+        s("rect", { x: m.l, y: y + 4, width: Math.max(1, bw), height: bh - 8, fill: it.color || color }),
+        s("text", { x: m.l + bw + 6, y: y + bh / 2 + 4 }, yfmt(it.value)));
+    });
+  } else {
+    const bw = (w - m.l - m.r) / items.length;
+    niceTicks(0, mx, 4).forEach(t => { const y = hgt - m.b - (hgt - m.t - m.b) * t / mx; svg.append(s("line", { x1: m.l, x2: w - m.r, y1: y, y2: y, class: "grid" }), s("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }, yfmt(t))); });
+    items.forEach((it, i) => {
+      const bh = (hgt - m.t - m.b) * it.value / mx, x = m.l + i * bw;
+      svg.append(s("rect", { x: x + 3, y: hgt - m.b - bh, width: bw - 6, height: Math.max(0, bh), fill: it.color || color }), s("text", { x: x + bw / 2, y: hgt - m.b + 16, "text-anchor": "middle" }, it.label));
+    });
+    svg.append(s("line", { x1: m.l, x2: w - m.r, y1: hgt - m.b, y2: hgt - m.b, class: "axis" }));
+  }
+  return svg;
+}
+
+/** diverging bars (prilog na faktori kon skorot) */
+function divergingBars(items, { w = 560, rowH = 30, fmtv = (v) => (v > 0 ? "+" : "") + v.toFixed(2) } = {}) {
+  const mx = Math.max(...items.map(i => Math.abs(i.value)), .01);
+  const labelW = 200, hgt = items.length * rowH + 10, mid = labelW + (w - labelW) / 2, half = (w - labelW) / 2 - 48;
+  const svg = s("svg", { viewBox: `0 0 ${w} ${hgt}`, class: "chart", role: "img" });
+  svg.append(s("line", { x1: mid, x2: mid, y1: 0, y2: hgt, class: "axis" }));
+  items.forEach((it, i) => {
+    const y = i * rowH + 5, len = half * Math.abs(it.value) / mx, pos = it.value >= 0;
+    svg.append(s("text", { x: 0, y: y + rowH / 2 + 3, "text-anchor": "start", class: "lbl" }, it.label),
+      s("rect", { x: pos ? mid : mid - len, y: y + 5, width: Math.max(1, len), height: rowH - 12, fill: pos ? "#6F8FB5" : "#4D0E12" }),
+      s("text", { x: pos ? mid + len + 6 : mid - len - 6, y: y + rowH / 2 + 3, "text-anchor": pos ? "start" : "end" }, fmtv(it.value)));
+  });
+  return svg;
+}
+
+function gauge(value, { w = 260, label = "скор" } = {}) {
+  const r = 100, cx = w / 2, cy = 120, svg = s("svg", { viewBox: `0 0 ${w} 150`, class: "chart", role: "img", "aria-label": `${label} ${value}` });
+  const arc = (a0, a1, col, sw) => {
+    const p = (a) => [cx + r * Math.cos(Math.PI * (1 - a)), cy - r * Math.sin(Math.PI * (1 - a))];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return s("path", { d: `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`, fill: "none", stroke: col, "stroke-width": sw });
+  };
+  svg.append(arc(0, 1, "#EBE3AE", 18), arc(0, value / 100, value >= 70 ? "#6F8FB5" : value >= 50 ? "#A5584A" : "#4D0E12", 18));
+  svg.append(s("text", { x: cx, y: cy - 8, "text-anchor": "middle", style: "font:600 44px 'Source Serif 4',Georgia,serif;fill:#231815" }, Math.round(value)),
+    s("text", { x: cx, y: cy + 16, "text-anchor": "middle" }, "од 100"));
+  return svg;
+}
+
+function histogram(counts, edges, { w = 560, hgt = 220, color = "#6F8FB5", compare, compareColor = "#4D0E12" } = {}) {
+  const items = counts.map((c, i) => ({ label: edges[i] + "", value: c / counts.reduce((a, b) => a + b, 0), color }));
+  const svg = barChart({ items, w, hgt, color, yfmt: (v) => Math.round(v * 100) + "%" });
+  if (compare) {
+    const tot = compare.reduce((a, b) => a + b, 0), m = { l: 40, r: 14, t: 12, b: 40 }, bw = (w - m.l - m.r) / counts.length;
+    const mx = Math.max(...items.map(i => i.value), 1e-9);
+    const pts = compare.map((c, i) => `${m.l + i * bw + bw / 2},${hgt - m.b - (hgt - m.t - m.b) * (c / tot) / mx}`).join(" ");
+    svg.append(s("polyline", { points: pts, fill: "none", stroke: compareColor, "stroke-width": 2.5 }));
+  }
+  return svg;
+}
+
+function scatterLine({ points, diag = true, w = 360, hgt = 320, xlabel, ylabel, color = "#4D0E12" }) {
+  const m = { l: 48, r: 14, t: 14, b: 44 }, X = scale(0, 1, m.l, w - m.r), Y = scale(0, 1, hgt - m.b, m.t);
+  const svg = s("svg", { viewBox: `0 0 ${w} ${hgt}`, class: "chart", role: "img" });
+  [0, .25, .5, .75, 1].forEach(t => svg.append(s("line", { x1: m.l, x2: w - m.r, y1: Y(t), y2: Y(t), class: "grid" }), s("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }, t), s("text", { x: X(t), y: hgt - m.b + 16, "text-anchor": "middle" }, t)));
+  svg.append(s("line", { x1: m.l, x2: w - m.r, y1: hgt - m.b, y2: hgt - m.b, class: "axis" }), s("line", { x1: m.l, x2: m.l, y1: m.t, y2: hgt - m.b, class: "axis" }));
+  if (diag) svg.append(s("line", { x1: X(0), y1: Y(0), x2: X(1), y2: Y(1), stroke: "#6B5A4E", "stroke-dasharray": "5 4" }));
+  svg.append(s("polyline", { points: points.map(p => `${X(p[0])},${Y(p[1])}`).join(" "), fill: "none", stroke: color, "stroke-width": 2.5 }));
+  points.forEach(p => svg.append(s("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3, fill: color })));
+  svg.append(s("text", { x: (m.l + w - m.r) / 2, y: hgt - 6, "text-anchor": "middle" }, xlabel), s("text", { x: 12, y: hgt / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${hgt / 2})` }, ylabel));
+  return svg;
+}
+
+function heatTable(labels, matrix) {
+  const mx = Math.max(...matrix.flat(), 1);
+  const bg = (v) => `rgba(77,14,18,${(0.06 + 0.8 * v / mx).toFixed(2)})`;
+  return h("div", { class: "tbl" }, h("table", null,
+    h("thead", null, h("tr", null, h("th", null, "реално ↓ / предвидено →"), ...labels.map(l => h("th", { class: "num" }, l)))),
+    h("tbody", null, ...matrix.map((row, i) => h("tr", null, h("th", null, labels[i]), ...row.map(v => h("td", { class: "num", style: { background: bg(v), color: v / mx > .5 ? "#F5EFC6" : "#231815" } }, v)))))));
+}
+
+function observe(root = document) {
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  $$(".reveal", root).forEach(el => io.observe(el));
+}
+
+function loginPrompt(role, label, onDone) {
+  const names = { student: "студент", professor: "професор", foundation: "фондација" };
+  return h("div", { class: "callout blue" },
+    h("b", null, "Потребна е најава како " + (names[role] || role) + ". "),
+    "Ова е демо: ",
+    h("button", { class: "linkbtn", onclick: async () => { const { api } = await import("./api.js"); await api.demo(role); onDone && onDone(); } }, "влези со демо-профил"),
+    " (без лозинка, само синтетички податоци).", label ? " " + label : "");
+}
+
+// Exploded view: proizvodot e podelen na pet sloevi; so skrolanje se razdvojuva pa se "zashtapuva" nazad.
+
+
+const SLABS = [
+  { key: "data", name: "Податоци", sub: "MIMIC-IV Demo · демо-општини", color: "#231815" },
+  { key: "ledger", name: "Фонд", sub: "донации по општина", color: "#4A2E27" },
+  { key: "ml", name: "ML слој", sub: "говор · препораки · дефицит", color: "#A5BCD6" },
+  { key: "contract", name: "Стипендија", sub: "профил и локални потреби", color: "#4D0E12" },
+  { key: "ui", name: "Интерфејс", sub: "студент · професор · фондација", color: "#FBF8E2" },
+];
+
+const T = (x, y, t, fill, size = 9, extra = "") => `<text x="${x}" y="${y}" fill="${fill}" font-family="IBM Plex Mono,Consolas,monospace" font-size="${size}" ${extra}>${t}</text>`;
+
+function face(key) {
+  const w = 400, hh = 250;
+  const open = `<svg viewBox="0 0 ${w} ${hh}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">`;
+  if (key === "data") {
+    let rows = "";
+    for (let i = 0; i < 9; i++) rows += `<line x1="16" x2="384" y1="${52 + i * 20}" y2="${52 + i * 20}" stroke="#F5EFC6" stroke-opacity=".22"/>`;
+    const dots = Array.from({ length: 27 }, (_, i) => `<rect x="${24 + (i % 9) * 40}" y="${60 + Math.floor(i / 9) * 60}" width="${14 + (i * 7) % 22}" height="6" fill="${i % 4 === 0 ? "#A5BCD6" : "#F5EFC6"}" opacity=".85"/>`).join("");
+    return open + `<rect width="400" height="250" fill="#231815"/>` + rows + dots + T(14, 22, "01 · ПОДАТОЦИ", "#A5BCD6", 10, 'letter-spacing="2"') + T(14, 236, "општини · лекари · приеми · синтетички студенти", "#F5EFC6", 9) + `</svg>`;
+  }
+  if (key === "ledger") {
+    let b = "";
+    for (let i = 0; i < 4; i++) {
+      const x = 18 + i * 92;
+      b += `<rect x="${x}" y="70" width="78" height="110" fill="none" stroke="#F5EFC6" stroke-width="1.5"/>` + T(x + 8, 90, "#" + (257 + i), "#A5BCD6", 10) + T(x + 8, 112, "0x" + ["9f3c", "b42a", "1d07", "e5a1"][i], "#F5EFC6", 9) + T(x + 8, 130, "prev:" + ["0000", "9f3c", "b42a", "1d07"][i], "#F5EFC6", 8, 'opacity=".6"') + `<rect x="${x + 8}" y="150" width="${30 + i * 8}" height="5" fill="#A5BCD6"/>` + (i < 3 ? `<line x1="${x + 78}" x2="${x + 92}" y1="125" y2="125" stroke="#A5BCD6" stroke-width="2"/>` : "");
+    }
+    return open + `<rect width="400" height="250" fill="#4A2E27"/>` + b + T(14, 22, "02 · ФОНД", "#A5BCD6", 10, 'letter-spacing="2"') + T(14, 236, "секоја донација има избрана намена", "#F5EFC6", 9) + `</svg>`;
+  }
+  if (key === "ml") {
+    const bars = [8, 14, 30, 52, 88, 120, 96, 60, 30, 12].map((v, i) => `<rect x="${24 + i * 24}" y="${190 - v}" width="20" height="${v}" fill="#231815" opacity="${i === 7 ? 1 : .75}"/>`).join("");
+    return open + `<rect width="400" height="250" fill="#A5BCD6"/>` + bars + `<path d="M24 186 C 90 186 130 140 190 96 S 290 92 340 150" fill="none" stroke="#4D0E12" stroke-width="2.5"/>` + T(14, 22, "03 · ML СЛОЈ", "#231815", 10, 'letter-spacing="2"') + T(300, 52, "скор 82", "#4D0E12", 16, 'font-weight="600"') + T(14, 236, "Whisper · Qwen4 · Random Forest", "#231815", 9) + `</svg>`;
+  }
+  if (key === "contract") {
+    const lines = ["01  Положени предмети", "02  Клиничка практика", "03  Избор на специјалност","04  Дефицит по општина","05  Професорска препорака","06  Одлука на фондацијата"];
+    return open + `<rect width="400" height="250" fill="#4D0E12"/>` + lines.map((l, i) => T(20, 64 + i * 24, l.replace(/ /g, "&#160;"), i % 3 === 0 ? "#A5BCD6" : "#F5EFC6", 12)).join("") + T(14, 22, "04 · СТИПЕНДИЈА", "#A5BCD6", 10, 'letter-spacing="2"') + T(14, 236, "правилата се јавни и проверливи", "#F5EFC6", 9) + `</svg>`;
+  }
+  const cols = [["#4D0E12", "студент"], ["#6F8FB5", "професор"], ["#4A2E27", "фондација"]].map((c, i) => {
+    const x = 18 + i * 124;
+    return `<rect x="${x}" y="56" width="114" height="150" fill="#F5EFC6" stroke="#231815"/><rect x="${x}" y="56" width="114" height="22" fill="${c[0]}"/>` + T(x + 8, 71, c[1], "#FBF8E2", 10) + `<rect x="${x + 8}" y="92" width="70" height="6" fill="#231815" opacity=".8"/><rect x="${x + 8}" y="108" width="94" height="6" fill="#231815" opacity=".35"/><rect x="${x + 8}" y="124" width="84" height="6" fill="#231815" opacity=".35"/><rect x="${x + 8}" y="150" width="${40 + i * 14}" height="34" fill="${c[0]}" opacity=".85"/>`;
+  }).join("");
+  return open + `<rect width="400" height="250" fill="#FBF8E2"/>` + cols + T(14, 22, "05 · ИНТЕРФЕЈС", "#4D0E12", 10, 'letter-spacing="2"') + T(14, 236, "три улоги, еден тек на парите и грижата", "#4A2E27", 9) + `</svg>`;
+}
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const inOut = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const outBack = (t) => { const c1 = .8, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+function buildHero() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stack = h("div", { class: "stack3d", "aria-hidden": "true" });
+  const slabs = SLABS.map((sl) => {
+    const d = h("div", { class: "slab", style: { background: sl.color }, html: face(sl.key) });
+    stack.append(d);
+    return d;
+  });
+  const labels = h("div", { class: "hero-labels", "aria-hidden": "true" });
+  const labelEls = SLABS.map((sl) => {
+    const el = h("div", { class: "hlabel" }, h("i"), h("div", null, sl.name, h("small", null, sl.sub)));
+    labels.append(el);
+    return el;
+  });
+  const phase = h("div", { class: "hero-phase" });
+  const bar = h("div", { class: "hero-bar" }, h("i"));
+  const view = h("div", { class: "hero-view" }, stack, labels);
+  const copy = h("div", { class: "hero-copy" },
+    h("div", { class: "eyebrow" }, "Менторство · дијаспора · стипендии"),
+    h("h1", null, "Лекар таму каде што е ", h("em", null, "најпотребен.")),
+    h("p", { class: "lead" }, "Дијаспората финансира специјализации во општините каде што недостигаат лекари. Студентите поднесуваат пријави, професорите даваат препораки, а фондацијата избира кого да поддржи."),
+    h("div", { class: "row", style: { marginTop: "26px" } },
+      h("a", { class: "btn red", href: "#/student" }, "Јас сум студент-лекар"),
+      h("a", { class: "btn line", href: "#/professor" }, "Јас сум професор"),
+      h("a", { class: "btn line", href: "#/foundation" }, "Фондација и донации")),
+    h("div", { class: "hero-meta" },
+      h("span", null, h("b", null, "20"), "општини во радарот"),
+      h("span", null, h("b", null, "3"), "поврзани улоги"),
+      h("span", null, h("b", null, "МК"), "гласовна препорака")));
+  const cap = h("div", { class: "hero-cap" }, h("div", null, phase, bar), h("div", { class: "scrollhint" }, "скролај"));
+  const stage = h("div", { class: "hero-stage" }, copy, view, cap);
+  const track = h("section", { class: "hero-track", style: reduce ? { height: "auto" } : null }, stage);
+
+  let mx = .5, raf = 0;
+  const GAP = 98;
+  function render() {
+    raf = 0;
+    const rect = track.getBoundingClientRect();
+    const total = Math.max(1, track.offsetHeight - innerHeight);
+    const p = reduce ? .5 : clamp(-rect.top / total);
+    let e, txt;
+    if (reduce) { e = .35; txt = "Една платформа"; }
+    else if (p < .30) { e = lerp(.9, 1.4, inOut(p / .30)); txt = "<b>01</b> / пет слоја, секој со своја задача"; }
+    else if (p < .46) { const t = (p - .30) / .16; e = Math.max(-.05, 1.4 * (1 - outBack(t))); txt = "<b>02</b> / ги спојуваме"; }
+    else { e = 0; txt = "<b>03</b> / една платформа: студент, професор, фондација"; }
+    const rz = -38 + (reduce ? 0 : 16 * inOut(clamp(p / .9))) + (mx - .5) * 8;
+    stack.style.transform = `rotateX(62deg) rotateZ(${rz}deg) scale(${innerWidth < 960 ? .46 : 1})`;
+    slabs.forEach((d, i) => { d.style.transform = `translateZ(${(i - 2) * GAP * e}px)`; });
+    const vh = view.clientHeight, cy = vh / 2;
+    labelEls.forEach((el, i) => {
+      const z = (i - 2) * GAP * e;
+      el.style.top = (cy - z * .86 + 8) + "px";
+      const o = clamp((e - .12) * 3);
+      el.style.setProperty("--o", o);
+      el.querySelector("i").style.setProperty("--w", (50 + 36 * clamp(e)) + "px");
+    });
+    phase.innerHTML = txt;
+    bar.firstChild.style.width = (p * 100) + "%";
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(render); };
+  const onMove = (ev) => { mx = ev.clientX / innerWidth; req(); };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  addEventListener("mousemove", onMove, { passive: true });
+  requestAnimationFrame(render);
+  return { el: track, destroy() { removeEventListener("scroll", req); removeEventListener("resize", req); removeEventListener("mousemove", onMove); } };
+}
+
+const programView=(()=>{
+const root=document.createElement('div');root.className='mb-work';root.innerHTML='<section class="section intro"><div class="wrap"><div class="eyebrow" id="eyebrow"></div><h1 id="heading"></h1><p class="lead" id="lead"></p><nav class="seg" id="tabs"></nav></div></section>\n<section class="section labarea"><div class="wrap stack"><div class="panel flat"><div class="row between"><label class="lab" for="program">Регионална програма · Демо</label><button class="btn line sm" id="reset">Ново демо</button></div><select id="program"></select><div class="small" id="state"></div></div><div id="view"></div><output id="msg" role="status"></output><div class="small muted">Само измислени примери. Регионалното демо е одвоено од досиејата со најава. Промените се чуваат во ова јазиче до повторно вчитување.<details><summary>Како работи AI?</summary><p id="mode"></p><div id="log"></div></details></div></div></section>';
+// ИЈЗ, Здравствена карта 2024, стр. 25. Приближни позиции на градовите за шематски приказ.
+const regions=[
+['Берово',38,380.4,22.86,41.71],['Битола',328,279.1,21.34,41.03],['Македонски Брод',18,552.8,21.22,41.51],['Валандово',15,687.5,22.56,41.32],['Велес',147,400.8,21.77,41.72],['Виница',31,457.2,22.51,41.88],['Гевгелија',82,383,22.5,41.14],['Гостивар',203,416.9,20.91,41.8],['Дебар',37,518.8,20.53,41.52],['Делчево',38,512.8,22.77,41.97],['Демир Хисар',25,280.2,21.2,41.22],['Кавадарци',97,401.7,22.01,41.43],['Кичево',88,445.9,20.96,41.51],['Кочани',98,388.5,22.41,41.92],['Кратово',18,403.8,22.18,42.08],['Крива Паланка',42,502,22.33,42.2],['Крушево',9,921,21.25,41.37],['Куманово',306,404.1,21.71,42.13],['Неготино',40,538.3,22.09,41.48],['Охрид',250,216.8,20.8,41.12],['Прилеп',223,385.6,21.55,41.35],['Пробиштип',27,484.3,22.18,42],['Радовиш',54,488.8,22.47,41.64],['Ресен',33,427.6,21.01,41.09],['Свети Николе',28,611.6,21.94,41.87],['Скопје',2850,213.3,21.43,42],['Струга',155,344,20.68,41.18],['Струмица',235,332.3,22.64,41.44],['Тетово',410,408.3,20.97,42.01],['Штип',239,199.4,22.19,41.74]]
+const fields=['Кардиологија','Педијатрија','Радиологија','Онкологија','Неврологија','Интерна медицина']
+const stages=['Отворена програма','Поднесена пријава','Потврдена препорака','Одобрена стипендија','Во специјализација','Завршена специјализација','Вработување во регионот']
+function score(gpa,done,places,projects,hours,year,ratio){
+ const academic=Math.round(((gpa-6)*7.5+done*.2+Math.min(6,places*2)+Math.min(4,projects)+Math.min(10,hours/40)+year*5/6)*10)/10
+ const regional=Math.round(250*Math.max(0,Math.min(1,ratio/296-1)))/10
+ return {academic,regional}
+}
+function donate(p,n){
+ if(!Number.isInteger(n)||n<=0||n>p.goal-p.raised)return false
+ p.raised+=n
+ return true
+}
+function advance(p,step){
+ if(step!==p.stage+1||!stages[step]||step===3&&!(p.award>0&&p.award<=p.raised))return false
+ p.stage=step
+ return true
+}
+
+const $=id=>root.querySelector('#'+id), money=n=>n.toLocaleString('mk-MK')+' €', info=t=>$('msg').textContent=t
+const roles=['Региони','Установа','Студент','Професор','Фондација']
+const create=(region,field,raised=0,goal=12000)=>({region,field,raised,goal,stage:0,places:1,mentor:true,job:true,verified:false})
+let list=[create(8,0,7000),create(3,1,9000),create(12,2,5500),create(8,3,8000),create(9,4,6800),create(1,5,4000)],p=list[0],r=8,tab=0,online=false
+const label=x=>regions[x.region][0]+' · '+fields[x.field]
+const options=(items,i=0)=>items.map((s,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+s+'</option>').join('')
+const num=(id,title,v,min,max,step=1)=>'<label>'+title+'<input required type="number" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>'
+const click=(id,f)=>$(id).onclick=f
+const val=id=>+$(id).value
+const act=(id,t)=>'<button class="btn red" id="'+id+'">'+t+'</button>'
+const note=t=>'<div class="note">'+t+'</div>'
+const consent='<label><input id="ok" type="checkbox"> Се согласувам само измислени или анонимизирани примери да се испратат до VEZILKA.</label>'
+const safe=t=>!/@|(?:\d[ .+-]*){7}/.test(t)
+function show(i=tab){
+ tab=i;info('');
+ $('heading').textContent=['Здравствени региони','Потреби од кадар','Каде си најпотребен?','Препорака за студент','Стипендии од дијаспората'][i];
+ $('eyebrow').textContent=['ИЈЗ 2024 / Региони','04 / Установа','01 / Студент','02 / Професор','03 / Фондација'][i];
+ $('lead').textContent=['Спореди ја достапноста на лекари и избери програма на картата.','Пријави потреба за специјализација и следи го напредокот на стипендистот.','Спореди ги потребите на регионите и види колкав дел од специјализацијата би покрила фондацијата.','Прегледај го академскиот профил и сними или напиши мислење.','Спореди го профилот со мислењето на професорот и одреди колку ќе покрие фондот.'][i];
+ $('program').innerHTML=options(list.map(label),list.indexOf(p))
+ $('state').textContent=(p.verified?'Потврдена во демото':'Симулација')+'  /  '+stages[p.stage]+'  ·  '+money(p.raised)+' од '+money(p.goal)+'  ·  '+p.places+' место/а'+(p.mentor?'  ·  менторство':'')+(p.job?'  ·  можно вработување':'')
+ $('tabs').innerHTML=roles.map((v,j)=>'<button class="'+(j===i?'active':'')+'">'+v+'</button>').join('')
+ Array.from($('tabs').children).forEach((b,j)=>b.onclick=()=>{show(j);window.scrollTo(0,0)})
+ $('view').innerHTML='<article class="panel" id="box"></article>';[map,clinic,student,professor,fund][i]()
+}
+$('program').onchange=()=>{p=list[val('program')];r=p.region;show()}
+click('reset',()=>{if(confirm('Да се избришат промените од демото?')){location.hash='#/regions';location.reload()}})
+function map(){
+ const [name,count,rate]=regions[r]
+ $('view').innerHTML='<div class="grid g2"><article class="panel"><small>ИЈЗ · 2024</small><h2>30 здравствени региони</h2><div id="map"></div><p>🟢 до 296 &nbsp; 🟠 до 500 &nbsp; 🔴 над 500 жители на лекар</p><select aria-label="Регион" id="region">'+options(regions.map(x=>x[0]),r)+'</select></article><article class="panel"><small>ЖИТЕЛИ НА ЕДЕН ЛЕКАР</small><h2>'+name+'</h2><h1>'+rate.toLocaleString('mk-MK')+'</h1><p>'+count+' лекари · државен просек 296</p>'+note('Показателот е за сите лекари во регионот. Конкретните специјализации и средства се измислени.')+'<div id="links"></div>'+act('add','Пријави потреба')+'<p><a href="https://iph.mk/Upload/Editor_Upload/1%20ZK%20MK%20I%20del%202024.pdf#page=25" target="_blank" rel="noopener">Здравствена карта 2024, стр. 25</a></p></article></div>'
+ regions.forEach(([s,,v,x,y],j)=>{let b=document.createElement('button');b.title=s+' · '+v;b.setAttribute('aria-label',b.title);b.className=j===r?'on':'';b.style.cssText='left:'+((x-20.38)*38)+'%;top:'+((42.32-y)*72)+'%;background:'+(v>500?'#cc4940':v>296?'#cb8318':'#008375');b.onclick=()=>{r=j;show()};$('map').append(b)})
+ $('region').onchange=()=>{r=val('region');show()}
+ list.filter(x=>x.region===r).forEach(x=>{let b=document.createElement('button');b.className='btn line';b.textContent=fields[x.field]+' · '+money(x.raised)+' →';b.onclick=()=>{p=x;show(2)};$('links').append(b)})
+ click('add',()=>show(1))
+}
+function clinic(){
+ $('box').innerHTML='<h2>Пријави потреба од кадар</h2><div class="cols"><label>Регион<select id="rg">'+options(regions.map(x=>x[0]),r)+'</select></label><label>Специјализација<select id="f">'+options(fields,p.field)+'</select></label>'+num('places','Потребни лекари',1,1,20)+num('goal','Цел за првата стипендија (€)',12000,100,100000)+'</div><label><input type="checkbox" id="mentor" checked> Менторство</label><label><input type="checkbox" id="job" checked> Можност за вработување</label>'+act('save','Додај демо-програма')+'<hr><h3>'+label(p)+'</h3>'+(!p.verified?act('verify','Симулирај потврда на избраната програма'):'Потврдена во демото')+(p.stage>=3&&p.stage<6?act('next',stages[p.stage+1]):'')
+ click('save',()=>{if(!valid())return
+ if(list.some(x=>x.region===val('rg')&&x.field===val('f')))return info('Програмата веќе постои. Избери ја горе.')
+ r=val('rg');p=create(r,val('f'),0,val('goal'));Object.assign(p,{places:val('places'),mentor:$('mentor').checked,job:$('job').checked});list.push(p);show()})
+ if($('verify'))click('verify',()=>{p.verified=true;show();info('Демо-потврда. Следно избери Студент.')})
+ if($('next'))click('next',()=>{advance(p,p.stage+1);show()})
+}
+function valid(){return Array.from($('view').querySelectorAll('input,textarea')).every(e=>e.reportValidity())}
+async function ai(task,body,fn){
+ if(!online)return info('За AI стартувај го локалниот сервер со VEZILKA_KEY. Можеш да продолжиш рачно.')
+ if(!$('ok').checked)return info('Потврди согласност за обработка.')
+ const screen=$('view').firstChild,start=performance.now();info('Се обработува…')
+ try{
+ const response=await fetch('/api/bridge/'+task,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!response.ok)throw Error((await response.json()).detail)
+ const data=task==='voice'?await response.blob():await response.json()
+ $('log').prepend(document.createTextNode((body.model||task)+' · '+Math.round(performance.now()-start)+' ms | '))
+ if(screen===$('view').firstChild){info('Провери го резултатот пред потврда.');fn(data)}
+ }catch(e){if(screen===$('view').firstChild)info(e.message+' Продолжи рачно.')}
+}
+function upload(file,model,id){
+ if(!file||file.size>4194304)return info('Избери пример до 4 MB.')
+ const reader=new FileReader();reader.onload=()=>ai('read',{model,data:reader.result},d=>$(id).value=d.text);reader.readAsDataURL(file)
+}
+function student(){
+ if(p.stage)return summary()
+ $('view').innerHTML='<div class="grid g2"><article class="panel"><h2>01 · Академски профил</h2>'+consent+'<label>Слика без лични податоци<input type="file" id="file" accept="image/png,image/jpeg"></label><select id="ocr"><option>dots.mocr</option><option>paddleocr-v8</option></select><button class="btn line" id="read">Прочитај предмети</button><label>Предмети, оценки и интереси<textarea id="text" required maxlength="600" minlength="3">Физиологија 10, Интерна медицина 9, Патофизиологија 9. Интерес за срцеви заболувања.</textarea></label><button class="btn line" id="match">Предложи 3 области со AI</button><output id="ideas"></output></article><article class="panel"><h2>02 · '+label(p)+'</h2><div class="cols">'+num('avg','Просек',9,6,10,.01)+num('done','Положени (%)',95,1,100)+num('intern','Пракси',2,0,50)+num('proj','Проекти',2,0,50)+num('hours','Клинички часови',300,0,5000)+num('year','Година',6,1,6)+'</div><label><input id="truth" type="checkbox"> Ги проверив податоците и барам препорака.</label><button class="btn line" id="check">Провери пријава</button><output id="points"></output>'+act('apply','Поднеси пријава')+'</article></div>'
+ click('read',()=>upload($('file').files[0],$('ocr').value,'text'))
+ click('match',()=>ai('match',{text:$('text').value},d=>{$('ideas').textContent=d.text;list.filter(x=>d.fields.includes(fields[x.field])).forEach(x=>{let b=document.createElement('button');b.className='btn line';b.textContent=label(x)+' · '+money(x.raised);b.onclick=()=>{if(x.stage)return info('Програмата веќе има пријава.');p=x;r=x.region;$('program').value=list.indexOf(x);$('view').querySelectorAll('h2')[1].textContent='02 · '+label(x);$('state').textContent=stages[0]+' · '+money(p.raised);$('points').textContent=''};$('ideas').append(b)})}))
+ function check(){
+ if(!valid()||$('text').value.trim().length<3||!safe($('text').value))return info('Провери ги полињата и отстрани лични податоци.')
+ let {academic:a,regional:b}=score(...['avg','done','intern','proj','hours','year'].map(val),regions[p.region][2])
+ let t='Академски профил '+a+'/75 · Регион '+b+'/25\nДемо-предлог '+money(Math.min(p.raised,Math.round(p.goal*(a+b)/100)))+'\nРегионални поени = 25 × релативно надминување на просекот, од 0 до 25.'
+ $('points').textContent=t+($('truth').checked?'':'\nПотврди ги податоците.');return $('truth').checked?t:null
+ }
+ click('check',check);click('apply',()=>{const result=check();if(result){p.score=result;p.subjects=$('text').value;advance(p,1);show(3)}})
+}
+function summary(){
+ $('box').innerHTML='<h2>'+label(p)+'</h2><p>Демо кандидат '+(41+list.indexOf(p))+'</p><output id="record"></output>'
+ $('record').textContent=[p.subjects,p.score,p.review,p.reason,p.award?'Стипендија '+money(p.award):'',...stages.slice(0,p.stage+1).map(x=>'✓ '+x)].filter(Boolean).join('\n')
+}
+function professor(){
+ if(p.stage!==1){summary();return info(p.stage?'Препораката е потврдена.':'Прво поднеси студентска пријава.')}
+ summary();$('box').insertAdjacentHTML('beforeend','<h2>Стручна препорака</h2>'+consent+'<select id="asr"><option>moonshine-base</option><option>whisper</option><option>moonshine-tiny</option></select><input type="file" id="wav" accept="audio/*"><button class="btn line" id="transcribe">Препиши снимка</button> <button class="btn line" id="rec">Сними до 30 секунди</button><textarea id="review" required maxlength="600">Кандидатот покажа самостојност на пракса и јасно комуницира со пациентите.</textarea><button class="btn line" id="draft">Структурирај со AI</button><output id="drafted"></output><button class="btn line" id="speak">Прочитај со OmniVoice</button><label><input id="confirmed" type="checkbox"> Го проверив конечниот текст во полето.</label>'+act('sign','Потврди препорака'))
+ click('transcribe',()=>upload($('wav').files[0],$('asr').value,'review'))
+ click('rec',async()=>{try{
+ if(!$('ok').checked||!online)return info('За диктирање е потребен активен AI и согласност.')
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true}),rec=new MediaRecorder(stream),chunks=[],box=$('box')
+ rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(box===$('box')){upload(new Blob(chunks,{type:rec.mimeType.split(';')[0]}),$('asr').value,'review');profButton()}}
+ function profButton(){$('rec').textContent='Сними повторно';$('rec').onclick=record}
+ const record=$('rec').onclick;rec.start();$('rec').textContent='Стоп';click('rec',()=>rec.stop());setTimeout(()=>{if(rec.state==='recording')rec.stop()},30000)
+ }catch{info('Избери аудиодатотека или внеси текст.')}})
+ click('draft',()=>ai('draft',{text:$('review').value},d=>{$('drafted').textContent='Предлог за проверка\n'+d.text;let b=document.createElement('button');b.className='btn line';b.textContent='Пренеси во полето';b.onclick=()=>{$('review').value=d.text;$('confirmed').checked=false};$('drafted').append(b)}))
+ click('speak',()=>ai('voice',{text:$('review').value},blob=>new Audio(URL.createObjectURL(blob)).play()))
+ click('sign',()=>{let t=$('review').value.trim();if(!$('confirmed').checked||!safe(t)||t.length<5||t.length>600)return info('Провери го текстот и потврди.');p.review=t;advance(p,2);show(4)})
+}
+function fund(){
+ summary();const gap=p.goal-p.raised
+ $('box').insertAdjacentHTML('beforeend','<h3>Влијание на донацијата</h3><progress max="'+p.goal+'" value="'+p.raised+'"></progress>'+(gap?num('amount','Донација (€)',Math.min(2000,gap),1,gap)+'<output id="impact"></output>'+act('give','Симулирај донација')+' <button class="btn line" id="best">Каде најмногу помага?</button>'+consent+'<button class="btn line" id="explain">Објасни со Qwen4</button>':'Целта е исполнета.')+(p.stage===2&&p.raised?'<hr>'+num('award','Одлука на фондацијата (€)',p.raised,1,p.raised)+'<textarea id="why" placeholder="Образложение на одлуката" maxlength="400"></textarea>'+act('approve','Одобри стипендија'):''))
+ if(gap){
+ const impact=()=>{let n=val('amount');$('impact').textContent=$('amount').checkValidity()?'Од '+(100*p.raised/p.goal).toFixed(1)+'% до '+(100*(p.raised+n)/p.goal).toFixed(1)+'%. Остануваат '+money(gap-n):'Провери го износот.'}
+ $('amount').oninput=impact;impact()
+ click('give',()=>{if(donate(p,val('amount'))){show();info('Евидентирана демо-донација.')}else info('Невалиден износ.')})
+ click('best',()=>{let x=list.filter(x=>x.verified&&x.goal-x.raised>=val('amount')&&x.stage<3).sort((a,b)=>(a.goal-a.raised)-(b.goal-b.raised))[0];info(x?'Најмал преостанат износ по донација меѓу потврдените програми · '+label(x)+' · '+money(x.goal-x.raised-val('amount')):'Нема потврдена програма за овој износ.')})
+ click('explain',()=>{if($('amount').reportValidity())ai('impact',{text:$('impact').textContent},d=>info(d.text))})
+ }
+ if($('approve'))click('approve',()=>{if(!$('award').reportValidity()||$('why').value.trim().length<4||!safe($('why').value))return info('Внеси износ и образложение без лични податоци.');p.award=val('award');p.reason=$('why').value;advance(p,3);show(2)})
+}
+$('mode').textContent='Рачно демо. Нема повици до модели.'
+if(location.protocol.startsWith('http'))fetch('/api/bridge/status').then(r=>r.json()).then(d=>{online=d.enabled;if(online)$('mode').textContent='Конфигуриран VEZILKA · GLiNER проверува текст, Qwen3 избира области, Qwen4 предлага текст. Сите предлози бараат проверка.'}).catch(()=>{})
+
+function programView(i){show(i);return root}
+
+return programView})();
+const session={user:null,onChange(){}};
+
+
+
+const workspace=i=>async()=>({title:"Програми",default:()=>programView(i)});
+const ROUTES = {
+  "/regions":workspace(0), "/clinic":workspace(1), "/apply":workspace(2), "/review":workspace(3), "/support":workspace(4),
+  "/": async()=>({default:buildHero}),
+  "/student": workspace(2),
+  "/professor": workspace(3),
+  "/foundation": workspace(4)
+};
+const NAV = [["/", "Почетна"], ["/student", "Студент"], ["/professor", "Професор"], ["/foundation", "Фондација"], ["/clinic","Установа"], ["/regions","Региони"]];
+const ROLE_NAME = { student: "студент", professor: "професор", foundation: "фондација" };
+
+function path() { return (location.hash.replace(/^#/, "") || "/").split("?")[0]; }
+
+function renderNav() {
+  const p = path();
+  const u = session.user;
+  const links = h("nav", { class: "nav-links", id: "navlinks", "aria-label": "Главна навигација" },
+    NAV.map(([href, label]) => h("a", { href: "#" + href, class: p === href ? "on" : "", onclick: () => $("#navlinks").classList.remove("open") }, label)),
+    u ? h("div", { class: "nav-user" }, h("span", { class: "badge blue" }, ROLE_NAME[u.role] || u.role), h("button", { class: "btn line sm", onclick: () => { session.clear(); toast("Одјавен си."); route(); } }, "Одјава"))
+      : h("button", { class: "btn sm red", onclick: () => {location.hash="#/regions"} }, "Демо"));
+  const bar = h("div", { class: "wrap nav-in" },
+    h("a", { class: "brand", href: "#/", "aria-label": "MedBridge МК почетна" },
+      h("svg", { width: 30, height: 30, viewBox: "0 0 32 32", html: '<rect width="32" height="32" fill="#4D0E12"/><path d="M4 22 Q16 4 28 22" stroke="#F5EFC6" stroke-width="3" fill="none"/><rect x="14" y="14" width="4" height="12" fill="#F5EFC6"/>' }),
+      "MedBridge", h("small", null, "МК")),
+    h("button", { class: "burger", "aria-label": "Мени", onclick: () => $("#navlinks").classList.toggle("open") }, "☰"),
+    links);
+  clear($("#nav")).append(bar);
+}
+
+function renderFooter() {
+  clear($("#footer")).append(h("div", { class: "wrap" },
+    h("div", { class: "grid g4" },
+      h("div", null, h("h4", null, "MedBridge МК"), h("p", { class: "small", style: { color: "#CFC5A8" } }, "Дијаспората поддржува специјализации во општини каде што недостигаат лекари.")),
+      h("div", null, h("h4", null, "Интерфејси"), h("ul", null, ...NAV.slice(1, 6).map(([a, l]) => h("li", null, h("a", { href: "#" + a }, l))))),
+      h("div",null,h("h4",null,"Приватност"),"Само синтетички или анонимизирани примери. Демо-профилите се заеднички и улогите се избираат слободно."),
+      h("div",null,h("h4",null,"Везилка"),"Говор, документи и јазична анализа преку LiteLLM.")),
+    h("div",{class:"disclaimer"},"Региони според ИЈЗ 2024 · Симулирани програми. Симулација без наплата, реална исплата или договор.")));
+}
+let cleanup = null;
+async function route() {
+  const p = path();
+  const loader = ROUTES[p] || ROUTES["/"];
+  renderNav();
+  const main = $("#main");
+  if (cleanup) { try { cleanup(); } catch { /* */ } cleanup = null; }
+  clear(main).append(h("div", { class: "wrap", style: { padding: "80px 28px" } }, h("p", { class: "muted" }, "Се вчитува…")));
+  try {
+    const mod = await loader();
+    const view = await mod.default({ navigate: (to) => { location.hash = "#" + to; }, refresh: route });
+    clear(main);
+    main.append(view.el || view);
+    cleanup = view.destroy || null;
+    observe(main);
+    window.scrollTo(0, 0);
+    document.title = (mod.title ? mod.title + " · " : "") + "MedBridge МК";
+  } catch (e) {
+    console.error(e);
+    clear(main).append(h("div", { class: "wrap", style: { padding: "80px 28px" } }, h("h2", null, "Грешка"), h("p", null, e.message)));
+  }
+}
+
+session.onChange(renderNav);
+addEventListener("hashchange", route);
+renderFooter();
+route();
+
+
+})();</script>
+  <noscript><p style="padding:2rem">Оваа страна бара JavaScript.</p></noscript>
+</body>
+</html>

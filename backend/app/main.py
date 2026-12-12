@@ -140,6 +140,13 @@ app.mount("/js", StaticFiles(directory=os.path.join(FRONTEND, "js")), name="js")
 
 @app.get("/")
 def index():
+    return FileResponse(os.path.join(FRONTEND,"index.html"))
+
+from .bridge import router as bridge_router
+app.include_router(bridge_router)
+
+@app.get("/classic")
+def classic():
     return FileResponse(os.path.join(FRONTEND, "index.html"))
 app.include_router(router,dependencies=[Depends(current_user)])
 from .fund import install

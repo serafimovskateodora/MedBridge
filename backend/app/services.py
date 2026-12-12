@@ -12,7 +12,13 @@ import numpy as np
 router=APIRouter(prefix="/api")
 BASE="https://litellm.vezilka.ai/v1/"
 
+from threading import Lock
+_queue=Lock()
 def call(path,body,mime="application/json"):
+    with _queue:
+        return _send(path,body,mime)
+
+def _send(path,body,mime="application/json"):
     key=os.getenv("VEZILKA_KEY")
     if not key:
         raise HTTPException(503,"Нема конфигуриран клуч за Везилка.")
@@ -52,7 +58,7 @@ class Note(BaseModel):
 
 class Media(BaseModel):
     data:str=Field(max_length=5600000)
-    model:Literal["whisper","moonshine-base","moonshine-tiny","dots.mocr"]
+    model:Literal["whisper","moonshine-base","moonshine-tiny","dots.mocr","paddleocr-v8"]
 @router.post("/read")
 def read(b:Media):
     try:
@@ -62,10 +68,14 @@ def read(b:Media):
             raise ValueError()
     except Exception:
         raise HTTPException(400,"Невалидна датотека или над 4 MB.")
-    if b.model in ("dots.mocr",):
+    if b.model in ("dots.mocr","paddleocr-v8"):
         if head not in ("data:image/jpeg;base64","data:image/png;base64"):
             raise HTTPException(400,"Избери JPG или PNG.")
-        text=chat(b.model,[dict(type="image_url",image_url=dict(url=b.data)),dict(type="text",text="Extract the text content from this image.")])
+        if b.model=="paddleocr-v8":
+            result=call("ocr",dict(model=b.model,document=dict(type="image_url",image_url=b.data)))
+            text="\n".join(page.get("markdown","") for page in result.get("pages",[]))
+        else:
+            text=chat(b.model,[dict(type="image_url",image_url=dict(url=b.data)),dict(type="text",text="Extract the text content from this image.")])
     else:
         ext={"audio/mp4":"m4a","audio/mpeg":"mp3","audio/webm":"webm","audio/wav":"wav","audio/x-wav":"wav","audio/ogg":"ogg","audio/x-m4a":"m4a"}.get(head.split(";")[0][5:])
         if not ext:
@@ -81,9 +91,10 @@ def read(b:Media):
 def match(subjects,fields):
     check("Положени предмети: "+subjects)
     rows=call("embeddings",dict(model="qwen3-embedding-0.6b",input=[subjects,*fields]))['data']
-    a=np.array([r['embedding'] for r in sorted(rows,key=lambda r:r['index'])])
+    a=np.array([r['embedding'] for r in sorted(rows,key=lambda r:r['index'])],dtype=float)
     a/=np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-10)
     return [fields[i] for i in np.argsort(-(a[1:]@a[0]))[:3]]
+
 
 
 

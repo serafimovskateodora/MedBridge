@@ -1,12 +1,15 @@
+import {programView} from "./programs.js";
 import { h, $, clear, modal, toast, observe } from "./ui.js";
 import { api, session } from "./api.js";
+const workspace=i=>async()=>({title:"Програми",default:()=>programView(i)});
 const ROUTES = {
+  "/regions":workspace(0), "/clinic":workspace(1), "/apply":workspace(2), "/review":workspace(3), "/support":workspace(4),
   "/": () => import("./views/home.js"),
   "/student": () => import("./views/student.js"),
   "/professor": () => import("./views/professor.js"),
   "/foundation": () => import("./views/foundation.js")
 };
-const NAV = [["/", "Почетна"], ["/student", "Студент"], ["/professor", "Професор"], ["/foundation", "Фондација"]];
+const NAV = [["/", "Почетна"], ["/student", "Студент"], ["/professor", "Професор"], ["/foundation", "Фондација"], ["/clinic","Установа"], ["/regions","Региони"]];
 const ROLE_NAME = { student: "студент", professor: "професор", foundation: "фондација" };
 
 function path() { return (location.hash.replace(/^#/, "") || "/").split("?")[0]; }
@@ -34,7 +37,7 @@ function renderFooter() {
       h("div", null, h("h4", null, "Интерфејси"), h("ul", null, ...NAV.slice(1, 6).map(([a, l]) => h("li", null, h("a", { href: "#" + a }, l))))),
       h("div",null,h("h4",null,"Приватност"),"Само синтетички или анонимизирани примери. Демо-профилите се заеднички и улогите се избираат слободно."),
       h("div",null,h("h4",null,"Везилка"),"Говор, документи и јазична анализа преку LiteLLM.")),
-    h("div",{class:"disclaimer"},"Илустративни општини и лекари. Симулација без наплата, реална исплата или договор.")));
+    h("div",{class:"disclaimer"},"Региони според ИЈЗ 2024 · Симулирани програми. Симулација без наплата, реална исплата или договор.")));
 }
 export function openAuth(role) {
   let mode = "demo";
@@ -69,8 +72,9 @@ export function openAuth(role) {
   draw();
 }
 
-let cleanup = null;
+let cleanup = null, revision = 0;
 export async function route() {
+  const request = ++revision;
   const p = path();
   const loader = ROUTES[p] || ROUTES["/"];
   renderNav();
@@ -79,7 +83,9 @@ export async function route() {
   clear(main).append(h("div", { class: "wrap", style: { padding: "80px 28px" } }, h("p", { class: "muted" }, "Се вчитува…")));
   try {
     const mod = await loader();
+    if(request !== revision || p !== path()) return;
     const view = await mod.default({ navigate: (to) => { location.hash = "#" + to; }, refresh: route });
+    if(request !== revision || p !== path()){ view.destroy?.(); return; }
     clear(main);
     main.append(view.el || view);
     cleanup = view.destroy || null;
@@ -87,6 +93,7 @@ export async function route() {
     window.scrollTo(0, 0);
     document.title = (mod.title ? mod.title + " · " : "") + "MedBridge МК";
   } catch (e) {
+    if(request !== revision || p !== path()) return;
     console.error(e);
     clear(main).append(h("div", { class: "wrap", style: { padding: "80px 28px" } }, h("h2", null, "Грешка"), h("p", null, e.message)));
   }

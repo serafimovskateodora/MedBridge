@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/requirements.txt
+!backend/capacity.json
+!backend/app/
+!backend/app/*.py
+!frontend/
+!frontend/**
+**/.env*
+**/*.key
+**/.secret
+**/__pycache__/
+**/*.db*
+.stack-data/
+.git/

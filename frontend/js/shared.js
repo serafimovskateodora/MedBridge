@@ -15,7 +15,8 @@ export function action(name,fn,style="line"){
  return b;
 }
 export function page(id,title,lead,...rest){
- return h("div",null,h("section",{class:"section intro"},box("wrap",box("eyebrow",id),h("h1",null,title),h("p",{class:"lead"},lead))),
+ const regionalLink={"01":["apply","Пријава по регион"],"02":["review","Регионални препораки"],"03":["support","Симулатор на донации"]}[id.slice(0,2)];
+ return h("div",null,h("section",{class:"section intro"},box("wrap",box("eyebrow",id),h("h1",null,title),h("p",{class:"lead"},lead),regionalLink?h("a",{class:"btn line sm",href:"#/"+regionalLink[0]},regionalLink[1]+" →"):null)),
  h("section",{class:"section labarea"},box("wrap stack",...rest)));
 }
 export function upload(target,audio=false){
